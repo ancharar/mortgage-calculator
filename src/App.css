@@ -1,0 +1,241 @@
+/* ====== Основной контейнер ====== */
+.calculator-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+  animation: fadeIn 0.6s ease-out;
+  box-sizing: border-box;
+}
+
+/* Заголовки */
+.calculator-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  color: #2d6a4f;
+  margin: 0;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.calculator-subtitle {
+  font-size: 14px;
+  opacity: 0.7;
+  text-align: center;
+  margin: 0;
+  max-width: 700px;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* ====== Форма калькулятора ====== */
+.calculator-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: linear-gradient(135deg, #d8f0e0, #e0f7eb);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  animation: fadeInUp 1s ease-out;
+}
+
+.calculator-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;
+  min-width: 220px;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.calculator-form input,
+.calculator-form select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #b2dfc0;
+  outline: none;
+  background: #f7fdf7;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.calculator-form input:focus,
+.calculator-form select:focus {
+  border-color: #34a853;
+  box-shadow: 0 0 0 3px rgba(52,168,83,0.2);
+}
+
+.calculator-form .error {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.term-input {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Кнопка */
+.calculator-form button {
+  padding: 14px 24px;
+  font-size: 17px;
+  background: linear-gradient(135deg, #34a853, #2c8f47);
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s;
+  flex: 1 1 100%;
+  align-self: center;
+  animation: fadeInUp 1.4s ease-out;
+}
+
+.calculator-form button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(52,168,83,0.35);
+}
+
+/* ====== Итоговая карточка ====== */
+.summary-card {
+  margin-top: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #e0f7eb, #c6f0d3);
+  border-radius: 16px;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(52,168,83,0.15);
+  width: 100%;
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.summary-card b {
+  font-weight: 700;
+  color: #2d6a4f;
+}
+
+/* ====== Таблица платежей ====== */
+.schedule-table-container {
+  margin-top: 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.table-wrapper {
+  max-height: 450px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  animation: fadeIn 1s ease-out;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.schedule-table th:first-child,
+.schedule-table td:first-child {
+  text-align: center;
+}
+
+.schedule-table th {
+  position: sticky;
+  top: 0;
+  background-color: #f7fdf7;
+  z-index: 2;
+  color: #2d6a4f;
+  font-weight: 600;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: rgba(52,168,83,0.08);
+  transition: background-color 0.3s;
+}
+
+.schedule-table tfoot td {
+  font-weight: bold;
+  text-align: center;
+  background: #f0fdf4;
+}
+
+/* ====== График платежей ====== */
+.payment-chart {
+  width: 100%;
+  max-width: 950px; /* увеличиваем ширину, чтобы график помещался */
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.payment-chart h2 {
+  margin-bottom: 12px;
+  text-align: center;
+  color: #2d6a4f;
+  animation: fadeInUp 1s ease-out;
+}
+
+/* ====== Анимации ====== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Адаптивность ====== */
+@media (max-width: 1000px) {
+  .calculator-container { max-width: 90%; }
+  .payment-chart { max-width: 100%; }
+}
+
+@media (max-width: 800px) {
+  .calculator-form { flex-direction: column; align-items: center; }
+  .calculator-title { font-size: 28px; }
+}
+
+@media (max-width: 600px) {
+  .calculator-container { padding: 16px; gap: 16px; }
+  .calculator-title { font-size: 24px; }
+  .calculator-form button { font-size: 16px; padding: 12px 20px; }
+  .summary-card { padding: 16px 18px; }
+  .summary-card p { font-size: 14px; }
+  .schedule-table th, .schedule-table td { padding: 6px 8px; font-size: 12px; }
+}
